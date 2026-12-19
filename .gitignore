@@ -1,0 +1,32 @@
+# Output of svd/matching.py
+matches.npz
+matches.jpg
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments (uv makes .venv; teammates may use venv/env)
+.venv/
+venv/
+env/
+
+# Build / packaging output
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
