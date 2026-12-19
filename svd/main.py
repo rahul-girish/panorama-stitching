@@ -1,6 +1,7 @@
 import numpy as np 
 from homog import apply_h, build_A
 from svd_solve import solve
+from svd_manual import solve_manual
 H_ans= np.array([[2,0,1],
                 [0,2,1],
                 [1,0,1]], dtype=float)
@@ -19,3 +20,8 @@ print(np.allclose(A @ h_vector,0)) #check if all values are 0 to see if it is in
 H_calc= solve(coord1,coord2)
 print(np.round(H_calc,4))
 print(np.allclose(H_calc,H_ans))
+
+H_manual= solve_manual(coord1,coord2) # same thing but with our own svd (eigen of ATA and AAT)
+print(np.round(H_manual,4))
+print(np.allclose(H_manual,H_ans)) # shld match the true H
+print(np.allclose(H_manual,H_calc)) # and match numpy's svd answer
