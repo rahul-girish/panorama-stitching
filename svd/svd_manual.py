@@ -22,22 +22,30 @@ def svd_manual(A):
     # (clip tiny negatives from rounding, e.g. -1e-15, to 0 so sqrt works)
     s = np.sqrt(np.clip(eig_vals, 0, None))
 
-    # U = eigenvectors of A A^T 
-    # U and V have the same eigen values if either have extra those are straight up 0 
-    # the sqrt of those values forms the sigma matrix 
-    AAt = A @ A.T
-    eig_vals_u, eig_vecs_u = np.linalg.eigh(AAt)
-    eig_vecs_u = eig_vecs_u[:, ::-1]  # again sort descending
+    # # U = eigenvectors of A A^T 
+    # # U and V have the same eigen values if either have extra those are straight up 0 
+    # # the sqrt of those values forms the sigma matrix 
+    # AAt = A @ A.T
+    # eig_vals_u, eig_vecs_u = np.linalg.eigh(AAt)
+    # eig_vecs_u = eig_vecs_u[:, ::-1]  # again sort descending
 
-    # keep only as many columns as singular values rem isnt req
+    # # keep only as many columns as singular values rem isnt req
+    # U = np.zeros((A.shape[0], len(s)))
+    # k = min(A.shape[0], len(s))
+    # U[:, :k] = eig_vecs_u[:, :k]
+
+    # # keep eigen vector as positive (if negative both shld follow it) cuz we sorting in descending order 
+    # for i in range(k):
+    #     if (A @ V[:, i]) @ U[:, i] < 0:
+    #         U[:, i] = -U[:, i]
+
+    # A v = sigma u, so u = A v / sigma
+
+    #!!!! DID TEXTBOOK METHOD FIRST A@AT IS MAD HEAVY SINCE V IS ORTHOGONAL VT= V-1 HENCE I JUST DID AV= SIGMA U AND GOT U LIKE THAT (python moment ngl)
     U = np.zeros((A.shape[0], len(s)))
-    k = min(A.shape[0], len(s))
-    U[:, :k] = eig_vecs_u[:, :k]
-
-    # keep eigen vector as positive (if negative both shld follow it) cuz we sorting in descending order 
-    for i in range(k):
-        if (A @ V[:, i]) @ U[:, i] < 0:
-            U[:, i] = -U[:, i]
+    for i in range(len(s)):
+        if s[i] > 1e-7 * s[0]:           # skip sigma = 0, can't divide by it
+            U[:, i] = A @ V[:, i] / s[i]
 
     return U, s, V.T
 
