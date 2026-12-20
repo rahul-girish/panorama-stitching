@@ -1,5 +1,10 @@
 import numpy as np
 
+try:
+    from .homog import build_A   # when used as part of the svd package (e.g. by pseudoinverse/)
+except ImportError:
+    from homog import build_A    # when run from inside svd/ (uv run main.py)
+
 
 def svd_manual(A):
     # SVD = U * SIGMA * VT 
@@ -50,7 +55,6 @@ def svd_manual(A):
 
 
 def solve_manual(coord1, coord2):
-    from .homog import build_A
     A = build_A(coord1, coord2)  # 2 rows per point pair, Ah = 0
     U, s, Vt = svd_manual(A)     # our SVD
     h = Vt[-1]                   # again last row of Vt is h (established before itself)
