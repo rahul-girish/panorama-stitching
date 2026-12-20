@@ -1,0 +1,10 @@
+
+[project]
+name = "pseudoinverse"
+version = "0.1.0"
+description = "Manual pseudo-inverse and homography implementation"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "opencv-contrib-python",
+]
