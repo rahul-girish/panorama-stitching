@@ -22,7 +22,7 @@ def get_matches(path1, path2, ratio=0.75):
         raise FileNotFoundError(f"Could not load photo: {path2}")
 
     # Step 2: find SIFT keypoints and their descriptors in each photo
-    sift = cv2.SIFT_create()
+    sift = cv2.SIFT.create()
     kp1, des1 = sift.detectAndCompute(img1, None)
     kp2, des2 = sift.detectAndCompute(img2, None)
     if des1 is None or des2 is None or len(kp1) < 2 or len(kp2) < 2:
@@ -64,6 +64,8 @@ if __name__ == "__main__":
     # Step 4: save a picture of the matches: photos side by side, a line per match
     img1 = cv2.imread(path1)
     img2 = cv2.imread(path2)
+    if img1 is None or img2 is None:  # imread gives None if a photo can't be read
+        raise FileNotFoundError("Could not load the photos to draw the matches.")
     h = max(img1.shape[0], img2.shape[0])
     picture = np.zeros((h, img1.shape[1] + img2.shape[1], 3), dtype=np.uint8)
     picture[:img1.shape[0], :img1.shape[1]] = img1
