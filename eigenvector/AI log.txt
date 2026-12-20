@@ -1,0 +1,33 @@
+AI LOG
+
+This file documents the ways AI assistance was used during the
+panorama-stitching project.
+
+1.  Syntax and Code Corrections
+    -   Used AI assistance to identify and correct syntax errors in the
+        code.
+    -   Used AI to help understand error messages and resolve basic
+        implementation issues.
+2.  Testing with Real Images
+    -   Used AI assistance to set up and run tests using actual images.
+    -   Used AI to help connect the feature-matching output to the
+        eigenvector-based homography implementation.
+    -   Used AI to interpret the test output, including the estimated
+        homography and transformation error.
+3.  Execution-Time Experiment and Plotting
+    -   Used AI assistance to write a timing script for the
+        eigenvector-based homography method.
+    -   Used AI to measure execution time for different numbers of
+        matching points.
+    -   Used AI to generate a plot showing how execution time changes as
+        the number of matching points increases.
+4.  Git and Repository Management
+    -   Used AI assistance with certain Git commands, including checking
+        repository status, pulling updates from the remote repository,
+        staging files, committing changes, and pushing local changes.
+    -   Used AI to help understand and resolve basic Git workflow and
+        path-related issues.
+
+Note: AI was used as an assistance tool for debugging, test setup,
+plotting, and repository workflow. The project code and results were
+reviewed and run locally.
